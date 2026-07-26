@@ -1,0 +1,96 @@
+{% extends 'blog/base.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="row justify-content-center mt-5">
+    <div class="col-md-6 col-lg-5">
+
+        <div class="card shadow">
+
+            <form class="card-body p-5" method="post">
+                {% csrf_token %}
+
+                <div class="text-center mb-4">
+                    <img src="{% static 'image/logo.avif' %}"
+                         class="img-fluid rounded-circle img-thumbnail"
+                         width="200"
+                         alt="Profile">
+                </div>
+
+                <h3 class="text-center mb-4">Create an Account</h3>
+
+                <div class="form-group mb-3">
+                    <label for="fullname"><strong>Full Name</strong></label>
+                    <input
+                        type="text"
+                        class="form-control"
+                        id="fullname"
+                        name="fullname"
+                        placeholder="Enter your full name"
+                        required>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label for="username"><strong>Username</strong></label>
+                    <input
+                        type="text"
+                        class="form-control"
+                        id="username"
+                        name="username"
+                        placeholder="Choose a username"
+                        required>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label for="email"><strong>Email Address</strong></label>
+                    <input
+                        type="email"
+                        class="form-control"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email"
+                        required>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label for="password"><strong>Password</strong></label>
+                    <input
+                        type="password"
+                        class="form-control"
+                        id="password"
+                        name="password"
+                        placeholder="Create a password"
+                        required>
+                </div>
+
+                <div class="form-group mb-4">
+                    <label for="confirm_password"><strong>Confirm Password</strong></label>
+                    <input
+                        type="password"
+                        class="form-control"
+                        id="confirm_password"
+                        name="confirm_password"
+                        placeholder="Confirm your password"
+                        required>
+                </div>
+
+                <button type="submit" class="btn btn-success btn-block">
+                    Sign Up
+                </button>
+
+                <div class="text-center mt-4">
+                    Already have an account?
+                    <a href="{% url 'login' %}" class="font-weight-bold">
+                        Login Here
+                    </a>
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}
